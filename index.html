@@ -632,5 +632,45 @@ document.getElementById('botForm').addEventListener('submit',function(e){
 });
 })();
 </script>
+<!-- SEBA forced full-screen update (added 2026-12-13) -->
+<script>
+(function(){
+var origShowUpdate = (typeof showUpdate === 'function') ? showUpdate : null;
+showUpdate = function(u){
+  var latest = u && typeof u === 'object' ? parseInt(u.latest, 10) : 0;
+  var force = u && u.force === true;
+  var old = document.getElementById('updForce');
+  if (!force || (typeof S !== 'undefined' && S.admin) || !(latest > APP_VERSION)) {
+    if (old) old.remove();
+    if (origShowUpdate) origShowUpdate(u);
+    return;
+  }
+  var url = /^https:\/\/[^\s"'<>]+$/i.test(String(u.url || '')) ? String(u.url) : '';
+  var msg = String(u.msg || '').slice(0, 200);
+  var key = [latest, url, msg].join('|');
+  if (old && old.dataset.k === key) return;
+  if (old) old.remove();
+  var banner = document.getElementById('upd'); if (banner) banner.remove();
+  var d = document.createElement('div');
+  d.id = 'updForce'; d.dataset.k = key;
+  d.style.cssText = 'position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;gap:14px';
+  d.innerHTML =
+    '<div style="font-size:64px">🔔</div>' +
+    '<b style="font-size:24px">নতুন আপডেট এসেছে (v' + latest + ')</b>' +
+    (msg ? '<p style="color:var(--mu);margin:0;max-width:420px"></p>' : '') +
+    '<p style="color:var(--mu);margin:0;max-width:420px">App ব্যবহার করতে হলে আগে আপডেট দিতে হবে। নিচের বাটনে চাপ দিন।</p>' +
+    (url ? '<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;text-decoration:none;font-size:19px;font-weight:700;padding:16px 34px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.4)">⬇ আপডেট download করুন</a>' : '') +
+    '<div style="text-align:left;color:var(--mu);font-size:15px;line-height:1.9;max-width:420px">' +
+    '১. উপরের বাটনে চাপ দিলে নতুন app download হবে<br>' +
+    '২. Download শেষ হলে <b>উপরের notification-এ চাপ দিন</b><br>' +
+    '৩. <b>Install / আপডেট</b> বাটনে চাপ দিন<br>' +
+    '৪. Install হয়ে গেলে app আবার খুলুন ✅</div>' +
+    '<small style="color:var(--mu)">আপনার তথ্য মুছবে না, আগের app-এর উপরেই নতুনটা বসবে।</small>';
+  if (msg) d.querySelector('p').textContent = msg;
+  document.body.appendChild(d);
+};
+try { showUpdate(JSON.parse(localStorage.getItem('seba_upd') || 'null')); } catch(e) {}
+})();
+</script>
 </body>
 </html>
