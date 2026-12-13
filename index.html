@@ -672,5 +672,22 @@ showUpdate = function(u){
 try { showUpdate(JSON.parse(localStorage.getItem('seba_upd') || 'null')); } catch(e) {}
 })();
 </script>
+<script>
+(function(){
+if(typeof USER_APP!=='undefined'&&!USER_APP)return;
+var URL_DL='https://github.com/tzchannel857-art/Seba-64/releases/download/V12/seba64.apk';
+try{var u=JSON.parse(localStorage.getItem('seba_upd')||'null');if(u&&u.url)URL_DL=u.url;}catch(e){}
+function add(){
+  if(document.getElementById('dlCard'))return;
+  var emg=document.querySelector('.card.emg');if(!emg)return;
+  var c=document.createElement('div');c.id='dlCard';c.className='card';
+  c.style.cssText='background:linear-gradient(135deg,#065f46,#059669);color:#fff;border:none';
+  c.innerHTML='<b style="font-size:18px">📲 সেবা ৬৪ অ্যাপ ডাউনলোড করুন</b><p style="margin:6px 0 12px;opacity:.92">অ্যাপে ইন্টারনেট ছাড়াও সব নম্বর চলবে, AI সহকারীসহ। সম্পূর্ণ ফ্রি!</p><a href="'+URL_DL+'" style="display:block;text-align:center;background:#fff;color:#065f46;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;font-size:17px">⬇ অ্যাপ ডাউনলোড করুন</a><p style="margin:10px 0 0;font-size:13px;opacity:.85">Download শেষ হলে notification-এ tap করে Install করুন।</p>';
+  emg.parentNode.insertBefore(c,emg.nextSibling);
+}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+add();
+})();
+</script>
 </body>
 </html>
