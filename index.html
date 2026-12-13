@@ -676,7 +676,6 @@ try { showUpdate(JSON.parse(localStorage.getItem('seba_upd') || 'null')); } catc
 (function(){
 if(typeof USER_APP!=='undefined'&&!USER_APP)return;
 var URL_DL='https://github.com/tzchannel857-art/Seba-64/releases/download/V12/seba64.apk';
-try{var u=JSON.parse(localStorage.getItem('seba_upd')||'null');if(u&&u.url)URL_DL=u.url;}catch(e){}
 function add(){
   if(document.getElementById('dlCard'))return;
   var emg=document.querySelector('.card.emg');if(!emg)return;
