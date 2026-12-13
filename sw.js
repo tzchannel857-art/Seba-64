@@ -1,5 +1,5 @@
 /* SEBA 64 service worker - bump CACHE when you change the file list */
-const CACHE = 'seba64-web-v1';
+const CACHE = 'seba64-web-v2';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

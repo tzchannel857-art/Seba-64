@@ -5,12 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070d1c">
 <title>সেবা V2 | SEBA V2</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="SEBA 64">
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="icon" id="ic" href="data:,">
 <style>
@@ -92,7 +86,7 @@ const firebaseConfig = {
 };
 const FB_OK = !/ADD_MY_/.test(firebaseConfig.apiKey + firebaseConfig.databaseURL);
 const LOGO = 'data:image/webp;base64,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';
-const APP_VERSION = 9999; /* web build: hosted page always up to date, no APK update banner */
+const APP_VERSION = 9999;
 const APP_MODE = 'user'; /* 'user' = public app (no admin) | 'admin' = admin app (full panel) */
 const USER_APP = APP_MODE === 'user'; /* <-- bump this number (2 -> 3 ...) every time you build a new APK */
 const okLogo = u => /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(String(u || ''));
@@ -544,6 +538,99 @@ if (S.mode !== 'init' || document.readyState) { try { fillAreas(); } catch (e) {
 </script>
 <!-- ===== END UPGRADE BLOCK ===== -->
 
-<script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<!-- SEBA AI Chatbot (added 2026-12-13) : smart search over app data, works offline -->
+<style>
+#botFab{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-size:27px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer}
+#botPanel{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;max-width:640px;margin:auto}
+#botPanel[hidden]{display:none}
+#botHead{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+#botHead b{flex:1;font-size:17px}#botHead small{display:block;color:var(--mu);font-size:12px;font-weight:400}
+#botChat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bmsg{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap}
+.bbot{background:var(--card);border:1px solid var(--bd);align-self:flex-start;border-bottom-left-radius:4px}
+.bme{background:var(--ac);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:11px 13px;align-self:stretch}
+.bcard b{font-size:16px}.bcard .bsub{color:var(--mu);font-size:13px;margin:3px 0}
+.bcard img{width:44px;height:44px;object-fit:contain;float:right;border-radius:8px;background:#fff}
+.bchips{display:flex;gap:7px;flex-wrap:wrap;padding:0 14px 8px}
+.bchip{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:99px;padding:7px 12px;font-size:13px;cursor:pointer}
+#botForm{display:flex;gap:8px;padding:12px calc(12px) calc(12px + env(safe-area-inset-bottom));background:var(--bg2)}
+#botQ{flex:1;padding:13px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;outline:none;min-width:0}
+#botForm button{background:#16a34a;color:#fff;border:0;border-radius:99px;padding:0 20px;font-weight:700;cursor:pointer}
+</style>
+<button id="botFab" aria-label="AI সহকারী">🤖</button>
+<div id="botPanel" hidden>
+ <div id="botHead"><span style="font-size:26px">🤖</span><b>সেবা AI সহকারী<small id="botStatus">জিজ্ঞেস করুন, খুঁজে দিচ্ছি</small></b><button class="ib" id="botClose" aria-label="বন্ধ করুন">✕</button></div>
+ <div id="botChat"></div>
+ <div class="bchips" id="botChips"></div>
+ <form id="botForm"><input id="botQ" placeholder="যেমন: গাজীপুরে অ্যাম্বুলেন্সের নম্বর দাও" autocomplete="off"><button>পাঠাও</button></form>
+</div>
+<script>
+(function(){
+if(typeof USER_APP!=='undefined'&&!USER_APP){var f=document.getElementById('botFab');if(f)f.remove();var p=document.getElementById('botPanel');if(p)p.remove();return}
+var chat=document.getElementById('botChat'),panel=document.getElementById('botPanel'),greeted=false;
+function escB(s){var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'};m[String.fromCharCode(39)]='&#39;';return String(s==null?'':s).replace(/[&<>"']/g,function(c){return m[c]})}
+function add(text,cls){var d=document.createElement('div');d.className='bmsg '+(cls||'bbot');d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+var CATKEYS={c_police:['পুলিশ','থানা','police','thana','ওসি'],c_fire:['ফায়ার','ফায়ার','আগুন','fire'],c_hospital:['হাসপাতাল','hospital','ক্লিনিক'],c_ambulance:['অ্যাম্বুলেন্স','এম্বুলেন্স','ambulance'],c_education:['স্কুল','কলেজ','বিশ্ববিদ্যালয়','বিশ্ববিদ্যালয়','মাদ্রাসা','শিক্ষা','school','college','university'],c_transport:['বাস','পরিবহন','কাউন্টার','bus','টিকিট'],c_tv:['টিভি','চ্যানেল','tv'],c_govt:['হেল্পলাইন','helpline','999','৯৯৯'],c_electricity:['বিদ্যুৎ','electricity'],c_healthcare:['স্বাস্থ্য','ডাক্তার','healthcare']};
+var STOP=['আমাকে','দাও','দিন','বলো','বলুন','নম্বর','নাম্বার','phone','number','এর','তে','এ','আছে','কি','কী','চাই','দরকার','জরুরি','কাছে','একটা','কোনো','সব','লিস্ট','তালিকা'];
+function normB(s){return String(s||'').normalize('NFC').toLowerCase().replace(/ী/g,'ি').replace(/ূ/g,'ু').replace(/য়/g,'য').replace(/য\u09bc/g,'য').replace(/ড়/g,'ড').replace(/ড\u09bc/g,'ড').replace(/ঢ়/g,'ঢ').replace(/ঢ\u09bc/g,'ঢ').replace(/[।,?!ঃ:;()\-]/g,' ')}
+function searchB(query){
+ var D=(typeof S!=='undefined'&&S.D)?S.D:{services:{},districts:{},areas:{},categories:{}};
+ var q=' '+normB(query)+' ',cat=null,dist=null,area=null,k;
+ for(k in CATKEYS){if(CATKEYS[k].some(function(x){return q.indexOf(normB(x))>-1})){cat=k;break}}
+ Object.values(D.districts).forEach(function(d){if(!dist&&d.active!==false&&(q.indexOf(normB(d.bn))>-1||q.indexOf(String(d.en).toLowerCase())>-1))dist=d});
+ Object.values(D.areas).forEach(function(a){var bn=normB(String(a.bn||'').replace(' সদর',''));if(!area&&bn.length>2&&q.indexOf(bn)>-1&&(!dist||a.dist===dist.id)&&(!dist||bn!==normB(dist.bn))){area=a;if(!dist)dist=D.districts[a.dist]}});
+ var GEN=['বাস','কাউন্টার','পরিবহন','সার্ভিস','থানা','পুলিশ','হাসপাতাল','অ্যাম্বুলেন্স','এম্বুলেন্স','ফায়ার','স্কুল','কলেজ','বিশ্ববিদ্যালয়','মাদ্রাসা','শিক্ষা','টিভি','চ্যানেল','টিকিট','হেল্পলাইন','জেলা','উপজেলা','সদর'].map(normB);var tokens=normB(query).split(/\s+/).filter(function(t){return t.length>2&&STOP.map(normB).indexOf(t)<0&&GEN.indexOf(t)<0});
+ var pool=Object.values(D.services).filter(function(s){return s&&s.active!==false});
+ if(cat)pool=pool.filter(function(s){return s.cat===cat});
+ if(dist)pool=pool.filter(function(s){return s.dist===dist.id});
+ if(area)pool=pool.filter(function(s){return s.area===area.id});
+ var scored=pool.map(function(s){
+   var hay=normB(s.name+' '+(s.org||'')+' '+(s.address||''));
+   var score=0;tokens.forEach(function(t){if(hay.indexOf(t)>-1)score+=3;var t2=t.replace(/[েয়]$/,'');if(t2.length>2&&hay.indexOf(t2)>-1)score+=2});if(hay.indexOf(normB(query).trim())>-1)score+=10;
+   if(s.phone)score+=1;var ar=D.areas[s.area];if(dist&&!area&&ar&&/sadar/i.test(ar.en||''))score+=2;
+   return{s:s,score:score};
+ }).sort(function(a,b){return b.score-a.score});
+ var matched=scored.filter(function(x){return x.score>=4});
+ var noMatch=!cat&&!dist&&!area&&!matched.length;var needDistrict=cat&&!dist&&!area&&pool.length>30&&(!matched.length||!tokens.length);return{cat:cat,dist:dist,area:area,total:pool.length,needDistrict:needDistrict,results:noMatch||needDistrict?[]:(matched.length?matched:scored).slice(0,6).map(function(x){return x.s})};
+}
+function cardB(s){
+ var D=S.D,dist=D.districts[s.dist],area=D.areas[s.area],cat=D.categories[s.cat];
+ var d=document.createElement('div');d.className='bcard';
+ d.innerHTML=(s.logo?'<img src="'+s.logo+'" alt="">':'')+'<b>'+escB((cat?cat.icon+' ':'')+s.name)+'</b><div class="bsub">'+escB([s.org,area?area.bn:'',dist?dist.bn:'',s.address].filter(Boolean).join(' • '))+'</div>'+
+ (s.phone?'<div>📞 '+escB(s.phone)+(s.phone2?' , '+escB(s.phone2):'')+'</div><div class="acts"><a class="btn p" href="tel:'+String(s.phone).replace(/[^0-9+]/g,'')+'">📞 কল করুন</a></div>':'<div class="bsub">নম্বর দেওয়া নেই</div>')+
+ (s.link?'<div class="acts"><a class="btn" href="'+escB(s.link)+'" target="_blank" rel="noopener">খুলুন</a></div>':'');
+ chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function answerB(query){
+ if(/^(হাই|হ্যালো|hello|hi|আসসালামু)/i.test(query.trim())){add('ওয়ালাইকুম আসসালাম! কোন service-এর নম্বর লাগবে বলুন 😊');return}
+ var r=searchB(query);
+ if(r.needDistrict){add('কোন জেলায় লাগবে ব্রো? জেলার নামসহ লিখুন — যেমন “গাজীপুর ফায়ার সার্ভিস” বা “ঢাকায় হাসপাতাল”।');return}
+ if(!r.results.length){add('দুঃখিত, এটা খুঁজে পেলাম না 😔\nজেলার নামসহ লিখে দেখুন — যেমন “গাজীপুর হাসপাতাল” বা “টঙ্গী থানা”। জরুরি হলে ৯৯৯-এ কল করুন।');return}
+ var where=[r.area?r.area.bn:'',r.dist?r.dist.bn+' জেলা':''].filter(Boolean).join(', ');
+ var what=r.cat&&S.D.categories[r.cat]?S.D.categories[r.cat].bn:'';
+ add((where||what)?((where?where+'-এ ':'')+(what?what+' ':'')+'পেয়েছি '+r.total+'টি, সেরা কয়েকটি দিলাম:'):'এগুলো পেয়েছি:');
+ r.results.forEach(cardB);
+ add('আর কিছু লাগবে? অন্য জেলা বা service-এর নাম লিখলেই হবে।');
+}
+document.getElementById('botFab').addEventListener('click',function(){
+ panel.hidden=false;
+ var n=(typeof S!=='undefined'&&S.D)?Object.keys(S.D.services||{}).length:0;
+ document.getElementById('botStatus').textContent=n?n+'টি service থেকে উত্তর দিচ্ছি':'জিজ্ঞেস করুন, খুঁজে দিচ্ছি';
+ if(!greeted){greeted=true;add('আসসালামু আলাইকুম! আমি সেবা সহকারী 🤖\nকোন service লাগবে লিখুন — যেমন:\n• গাজীপুরে অ্যাম্বুলেন্সের নম্বর দাও\n• টঙ্গী থানার নম্বর\n• ঢাকা বিশ্ববিদ্যালয়\n• কক্সবাজারে বাস কাউন্টার')}
+ setTimeout(function(){document.getElementById('botQ').focus()},100);
+});
+document.getElementById('botClose').addEventListener('click',function(){panel.hidden=true});
+document.getElementById('botForm').addEventListener('submit',function(e){
+ e.preventDefault();var inp=document.getElementById('botQ'),v=inp.value.trim();if(!v)return;
+ add(v,'bme');inp.value='';setTimeout(function(){answerB(v)},250);
+});
+['🚑 গাজীপুরে অ্যাম্বুলেন্স','👮 টঙ্গী থানার নম্বর','🏥 ঢাকায় হাসপাতাল','🎓 ঢাকা বিশ্ববিদ্যালয়','🚌 কক্সবাজারে বাস কাউন্টার','🚒 ফায়ার সার্ভিস'].forEach(function(t){
+ var b=document.createElement('button');b.type='button';b.className='bchip';b.textContent=t;
+ b.addEventListener('click',function(){add(t,'bme');setTimeout(function(){answerB(t)},250)});
+ document.getElementById('botChips').appendChild(b);
+});
+})();
+</script>
 </body>
 </html>
